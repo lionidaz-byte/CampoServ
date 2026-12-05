@@ -1,0 +1,20 @@
+<!--
+  Después de `flutter create . --platforms=android`, fusiona estos permisos y
+  atributos en android/app/src/main/AndroidManifest.xml (dentro de <manifest> y <application>).
+
+  Permisos (hermanos de <application>):
+-->
+<!--
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+-->
+
+<!--
+  En android/app/build.gradle.kts (o build.gradle), dentro de defaultConfig:
+      minSdk = 29
+
+  Plugins (permission_handler, geolocator) pueden requerir entradas adicionales en
+  AndroidManifest según su documentación; los permisos anteriores cubren el MVP.
+-->
