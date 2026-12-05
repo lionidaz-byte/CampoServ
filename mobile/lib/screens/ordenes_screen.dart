@@ -73,8 +73,8 @@ class _OrdenesScreenState extends State<OrdenesScreen> {
 
   Widget _buildBody() {
     if (_loading && _ordenes.isEmpty) {
-      return const ListView(
-        children: [
+      return ListView(
+        children: const [
           SizedBox(height: 120),
           Center(child: CircularProgressIndicator()),
         ],
