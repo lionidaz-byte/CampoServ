@@ -282,3 +282,9 @@ create policy "Técnicos actualizan sus archivos"
 
 -- Realtime
 alter publication supabase_realtime add table public.ordenes;
+
+-- La API de Supabase entra como anon o authenticated. Sin estos GRANT el panel recibe 42501.
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to anon, authenticated, service_role;
+grant usage, select on all sequences in schema public to anon, authenticated, service_role;
+grant execute on all functions in schema public to anon, authenticated, service_role;

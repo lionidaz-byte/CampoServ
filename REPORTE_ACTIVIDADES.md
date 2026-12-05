@@ -10,10 +10,10 @@ Cuenta de GitHub y Vercel: `lionidaz-byte`
 |---------|--------|-----------|
 | GitHub | Publicado en `main` | https://github.com/lionidaz-byte/CampoServ |
 | Vercel | Producción en línea (panel de acceso) | https://camposerv-three.vercel.app |
-| Supabase | Pendiente de inicio de sesión | — |
+| Supabase | Conectado. Usuarios, plantas, órdenes y bucket `evidencias` | https://htniayghbrkxomshkdza.supabase.co |
 | Deploy automático GitHub → Vercel | Pendiente: la app de Vercel no tiene acceso al repositorio | — |
 
-El sitio responde: `/` redirige a `/login` y la página de inicio de sesión de CampoServ carga (HTTP 200). El inicio de sesión todavía no funciona porque la base de datos no está creada: el proyecto local solo tenía valores de ejemplo (`placeholder.supabase.co`).
+El sitio responde: `/` redirige a `/login` y la página de inicio de sesión carga (HTTP 200) usando el proyecto real de Supabase. La clave publishable quedó en Vercel y en `web/.env`; ese archivo no se sube a GitHub. Las cuentas de prueba inician sesión, y el bucket `evidencias` acepta fotos.
 
 ## Actividades realizadas
 
@@ -28,24 +28,18 @@ El sitio responde: `/` redirige a `/login` y la página de inicio de sesión de 
    - Comando de build: `npm run build`
    - Se desactivó Vercel Authentication para que el panel sea público.
    - Build de producción correcto (adapter Vercel, aproximadamente 12 s en la máquina de build).
-   - Variables guardadas en Production, Preview y Development: `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY` y `RESEND_FROM`. Hoy apuntan al placeholder; hay que sustituirlas cuando exista el proyecto de Supabase. `RESEND_API_KEY` no se configuró (no hay clave de Resend).
+   - Variables en Production, Preview y Development: `PUBLIC_SUPABASE_URL` apunta a `https://htniayghbrkxomshkdza.supabase.co` y `PUBLIC_SUPABASE_ANON_KEY` usa la clave publishable del proyecto. `RESEND_FROM` está definido. `RESEND_API_KEY` no se configuró.
 
 4. **Comprobación del sitio.** `https://camposerv-three.vercel.app` devuelve 303 hacia `/login`. El HTML de login muestra “CampoServ” y el formulario de correo y contraseña.
 
 5. **Ajuste de `.gitignore`.** Se ignoran `.vercel/`, `.env.local` y `supabase/.temp/` para no versionar metadatos ni tokens locales del CLI.
 
+6. **Conexión a Supabase (5 de diciembre de 2026).** Se configuró la URL y la clave publishable en Vercel y en `web/.env`, y se volvió a desplegar producción. Tras ejecutar el SQL, las tres cuentas inician sesión. Laura ve 5 plantas y 8 órdenes; Miguel y Ana ven solo las suyas (4 cada uno).
+
 ## Lo que no se pudo cerrar
 
-- **Base de datos.** No hay sesión ni token de Supabase en esta máquina. Al abrir el panel, Supabase pidió “Continue with GitHub” y GitHub mostró el formulario de contraseña. No se escribió ninguna contraseña ni se creó una cuenta ajena. Sin eso no se puede ejecutar `001_init.sql`, el seed de plantas, el bucket `evidencias` ni los usuarios de prueba.
-- **Deploy automático (HU-01).** `vercel git connect` falló: la instalación de GitHub de Vercel no tiene acceso a `lionidaz-byte/CampoServ`. Los otros proyectos de la misma cuenta tampoco están conectados a Git; este despliegue se hizo con el CLI. Un push a `main` todavía no redespliega solo.
+- **Deploy automático (HU-01).** `vercel git connect` falló: la instalación de GitHub de Vercel no tiene acceso a `lionidaz-byte/CampoServ`. Este despliegue se hizo con el CLI. Un push a `main` todavía no redespliega solo.
 
-## Siguiente paso para terminar la base y el deploy automático
+## Acceso de prueba
 
-Iniciar sesión en GitHub en el navegador (la pestaña “Sign in to GitHub to continue to Supabase” ya está abierta). Con esa sesión se puede:
-
-1. Crear el proyecto Supabase y aplicar el SQL.
-2. Crear coordinadora y dos técnicos, cargar plantas y órdenes de prueba.
-3. Sustituir las variables en Vercel y volver a desplegar a producción.
-4. Autorizar la app de Vercel en el repositorio para que cada push a `main` despliegue solo.
-
-Las contraseñas de prueba se entregan fuera del repositorio.
+Las contraseñas se entregan fuera del repositorio. Cuentas: `laura@sinsa.mx` (coordinadora), `miguel@sinsa.mx` y `ana@sinsa.mx` (técnicos). Panel: https://camposerv-three.vercel.app/login
